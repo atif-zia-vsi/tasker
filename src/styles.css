@@ -1,0 +1,302 @@
+/* Minimal custom styles to complement Bootstrap and theme switch */
+body {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Make card shadows softer */
+.card {
+  box-shadow: 0 6px 18px rgba(15, 15, 15, 0.06);
+}
+
+/* Smaller inputs for lists on mobile */
+.list-group-item input.form-control-sm {
+  max-width: 220px;
+}
+
+/* Banner rounding */
+.rounded-banner {
+  border-radius: 12px;
+}
+
+/* Navbar fade-in */
+.navbar-animate {
+  animation: fadeDown 0.6s ease-in-out;
+}
+
+@keyframes fadeDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Brand bounce on click */
+.brand-bounce:active {
+  animation: bounce 0.4s ease;
+}
+
+@keyframes bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.15); }
+  60% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* Link underline animation */
+.nav-underline {
+  position: relative;
+  overflow: hidden;
+}
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: currentColor;
+  transition: width 0.3s ease;
+}
+.nav-underline:hover::after {
+  width: 100%;
+}
+
+/* Smooth theme toggle */
+.theme-toggle-btn {
+  transition: all 0.3s ease;
+}
+
+/* Smooth fade-in for filter group */
+.filter-animate {
+  animation: fadeUp 0.5s ease-in-out;
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Filter button hover scale */
+.filter-btn {
+  transition: all 0.25s ease;
+}
+.filter-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Active filter subtle pulse */
+.active-filter {
+  animation: pulse 0.4s ease;
+}
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+/* Fade + slide in when task appears */
+.task-item {
+  animation: taskEnter 0.4s ease forwards;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+@keyframes taskEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Pulse animation when a task is marked complete */
+.task-completed {
+  animation: taskPulse 0.4s ease;
+}
+@keyframes taskPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); background-color: #e6ffe6; }
+  100% { transform: scale(1); }
+}
+
+/* Edit input fade-in */
+.edit-input {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Remove button hover animation */
+.remove-btn {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.remove-btn:hover {
+  transform: scale(1.05);
+  background-color: #ffdddd;
+}
+
+/* Task removal animation */
+.task-removing {
+  animation: taskExit 0.3s ease forwards;
+}
+@keyframes taskExit {
+  from { opacity: 1; transform: translateX(0); height: auto; }
+  to { opacity: 0; transform: translateX(-20px); height: 0; margin: 0; padding: 0; }
+}
+
+/* General fade animations */
+.fade-in { animation: fadeIn 0.6s ease-in-out forwards; }
+.fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+.slide-in-top { animation: slideInTop 0.8s ease-out forwards; }
+
+/* Staggered fade-in delays */
+.fade-in-delay-1 { animation: fadeIn 0.6s ease-in-out 0.1s forwards; opacity: 0; }
+.fade-in-delay-2 { animation: fadeIn 0.6s ease-in-out 0.25s forwards; opacity: 0; }
+.fade-in-delay-3 { animation: fadeIn 0.6s ease-in-out 0.4s forwards; opacity: 0; }
+.fade-in-delay-4 { animation: fadeIn 0.6s ease-in-out 0.55s forwards; opacity: 0; }
+.fade-in-delay-5 { animation: fadeIn 0.6s ease-in-out 0.7s forwards; opacity: 0; }
+
+/* Shared keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInTop {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* style.css — Bootstrap variable overrides */
+
+
+:root {
+  --bs-primary: #734E38 !important;
+  --bs-secondary: #D9851E !important;
+  --bs-info: #F2C879 !important;
+  --bs-dark: #403E23 !important;
+  --bs-warning: #F28627 !important;
+  --bs-danger: #8C3503 !important;
+  --bs-brown: #591902 !important;
+  --bs-link-color: #F28627 !important;
+
+  /* Link hover/focus color */
+  --bs-link-hover-color: #8C3503 !important;
+}
+
+/* For utilities/components that don't use variables */
+/* Repeat for other colors */
+
+
+/* Override Bootstrap Primary Button */
+.btn-primary, .btn.open {
+  color: #fff !important; /* Text color */
+  background-color: #F28627 !important; /* Default background */
+  border-color: #F28627 !important; /* Default border */
+}
+
+.btn-primary:hover {
+  color: #fff !important;
+  background-color: #8C3503 !important; /* Hover background */
+  border-color: #8C3503 !important; /* Hover border */
+}
+
+.btn-primary:focus,
+.btn-primary.focus {
+  color: #fff !important;
+  background-color: #8C3503 !important; /* Focus background */
+  border-color: #8C3503 !important;
+  box-shadow: 0 0 0 0.25rem rgba(242, 134, 39, 0.5) !important; /* Focus ring */
+}
+
+.btn-primary:active,
+.btn-primary.active,
+.show > .btn-primary.dropdown-toggle {
+  color: #fff !important;
+  background-color: #591902 !important; /* Active background */
+  border-color: #591902 !important; /* Active border */
+}
+
+.btn-primary:disabled,
+.btn-primary.disabled {
+  color: #fff !important;
+  background-color: #BFC5D9 !important; /* Disabled background */
+  border-color: #BFC5D9 !important;
+}
+
+.logo.bg-primary {
+  background-color: #F28627 !important;
+}
+
+.btn, .btn-primary {
+  --bs-btn-color: #fff !important;
+  --bs-btn-bg: #F28627 !important;
+  --bs-btn-border-color: #F28627 !important;
+  --bs-btn-hover-color: #fff !important;
+  --bs-btn-hover-bg: #8C3503 !important;
+  --bs-btn-hover-border-color: #8C3503 !important;
+  --bs-btn-focus-shadow-rgb: 242, 134, 39 !important;
+  --bs-btn-active-color: #fff !important;
+  --bs-btn-active-bg: #591902 !important;
+  --bs-btn-active-border-color: #591902 !important;
+  --bs-btn-disabled-bg: #BFC5D9 !important;
+  --bs-btn-disabled-border-color: #BFC5D9 !important;
+}
+
+/* Base checkbox (unchecked) */
+.form-check-input {
+  border: 2px solid #BFC5D9 !important; /* Light gray border */
+  background-color: transparent !important;
+  cursor: pointer !important;
+}
+
+/* Checkbox on hover */
+.form-check-input:hover {
+  border-color: #403E23 !important; /* Dark olive hover */
+}
+
+/* Checkbox when checked */
+.form-check-input:checked {
+  background-color: #F28627 !important; /* Orange fill */
+  border-color: #F28627 !important;
+}
+
+/* Checkbox focus outline */
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.25rem rgba(242, 134, 39, 0.25) !important; /* Orange glow */
+  border-color: #8C3503 !important; /* Dark orange border */
+}
+
+/* Disabled state */
+.form-check-input:disabled {
+  background-color: #591902 !important; /* Deep brown */
+  border-color: #591902 !important;
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+a {
+  color: #F28627 !important; /* default link */
+  text-decoration: none !important;
+}
+
+a:hover, 
+a:focus {
+  color: #8C3503 !important; /* hover color */
+  text-decoration: none !important;
+}
+
+a:active {
+  color: #591902 !important; /* active color */
+}
+
+a:visited {
+  color: #F28627 !important; /* visited color */
+}
+
+.banner-bg {
+  background: linear-gradient(90deg,#591902,#8C3503);
+  color: #ffffff;
+}
+
+.btn-outline-danger{
+   background-color: #aa0000 !important;
+}
+.rename-btn {
+  background-color: #734E38 !important; 
+}
